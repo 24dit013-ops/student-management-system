@@ -26,4 +26,21 @@ def get_all_students():
             'course' : row[2]
 
         })
-    return result 
+    cursor.close()
+    return result
+
+@app.get('/students/{id}')
+def get_Single_student(id):
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM students WHERE id = %s', (id,))
+    row = cursor.fetchone()
+    if row:
+        return {
+            'id' : row[0],
+            'name' : row[1],
+            'course' : row[2]
+        }
+    return {'message' : 'Student not found'}
+    
+    
+    
